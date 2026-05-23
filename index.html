@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Kishan Kumar E G D | Learner & Aspiring Developer</title>
+    <!-- Google Fonts & simple reset -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (free icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f9fafc;
+        color: #1e293b;
+        line-height: 1.5;
+        scroll-behavior: smooth;
+      }
+
+      /* container utility */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* section spacing */
+      section {
+        padding: 5rem 0;
+      }
+
+      /* glassy header / navbar */
+      .navbar {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(4px);
+        box-shadow:
+          0 4px 20px rgba(0, 0, 0, 0.02),
+          0 1px 2px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 1rem 0;
+        transition: all 0.2s;
+      }
+
+      .nav-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.7rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #334155;
+        transition: color 0.2s;
+        font-size: 1rem;
+      }
+
+      .nav-links a:hover {
+        color: #2563eb;
+      }
+
+      /* hero section */
+      .hero {
+        background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+        border-radius: 0 0 2rem 2rem;
+      }
+
+      .hero-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .hero-content {
+        flex: 1.2;
+      }
+
+      .hero-badge {
+        background: #e0e7ff;
+        color: #1e40af;
+        display: inline-block;
+        padding: 0.3rem 1rem;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero-content h1 {
+        font-size: 3.2rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        background: linear-gradient(to right, #0f172a, #2563eb);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .highlight {
+        color: #2563eb;
+        background: none;
+        background-clip: unset;
+        -webkit-background-clip: unset;
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        color: #475569;
+        max-width: 550px;
+        margin-bottom: 2rem;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+      }
+
+      .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1.5px solid #cbd5e1;
+        padding: 0.8rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #334155;
+        transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-outline:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+        transform: translateY(-2px);
+      }
+
+      .hero-image {
+        flex: 0.9;
+        text-align: center;
+        background: radial-gradient(
+          circle at 30% 20%,
+          rgba(37, 99, 235, 0.05),
+          transparent
+        );
+        padding: 1rem;
+      }
+
+      .avatar-icon {
+        font-size: 12rem;
+        color: #2563eb;
+        filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.05));
+      }
+
+      /* about section */
+      .section-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title:after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: #2563eb;
+        border-radius: 4px;
+      }
+
+      .about-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 28px;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eef2ff;
+      }
+
+      .about-text {
+        font-size: 1.1rem;
+        color: #334155;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .coding-journey {
+        background: #f1f4ff;
+        padding: 1rem 1.5rem;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      /* skills & learning */
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .skill-tag {
+        background: white;
+        border-radius: 60px;
+        padding: 0.6rem 1.4rem;
+        font-weight: 500;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+        border: 1px solid #e2e8f0;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .skill-tag i {
+        color: #2563eb;
+        font-size: 1.2rem;
+      }
+
+      .skill-tag:hover {
+        transform: translateY(-3px);
+        border-color: #2563eb;
+        box-shadow: 0 10px 15px -10px rgba(37, 99, 235, 0.3);
+      }
+
+      /* projects cards (learning projects) */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 1.5rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 28px;
+        padding: 1.8rem;
+        transition: all 0.25s;
+        border: 1px solid #eef2ff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        border-color: #cbdffc;
+        box-shadow: 0 25px 30px -15px rgba(37, 99, 235, 0.15);
+      }
+
+      .project-icon {
+        font-size: 2.5rem;
+        color: #2563eb;
+        margin-bottom: 1rem;
+      }
+
+      .project-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .project-card p {
+        color: #475569;
+        margin-bottom: 1.3rem;
+      }
+
+      .project-tags {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+      }
+
+      .project-tags span {
+        background: #eef2ff;
+        padding: 0.2rem 0.7rem;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: #1e40af;
+      }
+
+      /* contact & social */
+      .contact-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .contact-info {
+        flex: 1;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1.8rem;
+        margin-top: 1.5rem;
+      }
+
+      .social-links a {
+        background: #f1f5f9;
+        width: 48px;
+        height: 48px;
+        border-radius: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e293b;
+        font-size: 1.5rem;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+
+      .social-links a:hover {
+        background: #2563eb;
+        color: white;
+        transform: translateY(-4px);
+      }
+
+      .contact-card {
+        background: white;
+        border-radius: 28px;
+        padding: 2rem;
+        flex: 1;
+        border: 1px solid #eef2ff;
+        box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.05);
+      }
+
+      .contact-card p {
+        margin: 1rem 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem;
+        border-top: 1px solid #e2e8f0;
+        color: #64748b;
+        background: #ffffff;
+      }
+
+      @media (max-width: 750px) {
+        .hero-content h1 {
+          font-size: 2.3rem;
+        }
+        .nav-flex {
+          flex-direction: column;
+        }
+        .nav-links {
+          gap: 1.2rem;
+        }
+        .container {
+          padding: 0 1.5rem;
+        }
+        section {
+          padding: 3rem 0;
+        }
+        .avatar-icon {
+          font-size: 8rem;
+        }
+      }
+
+      /* animation simple */
+      .fade-up {
+        animation: fadeUp 0.6s ease-out;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-flex">
+        <div class="logo">✨ kishan.dev</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Journey</a></li>
+          <li><a href="#contact">Connect</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section (home) -->
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content fade-up">
+            <div class="hero-badge">
+              <i class="fas fa-laptop-code"></i> always learning · building
+              tomorrow
+            </div>
+            <h1>Kishan Kumar E G D <span class="highlight"></span></h1>
+            <p>
+              Passionate learner, curious coder, and creative problem solver.
+              Currently diving deep into web development, programming
+              fundamentals, and building cool stuff.
+            </p>
+            <div class="btn-group">
+              <a href="#projects" class="btn-primary"
+                ><i class="fas fa-code"></i> See my learning path</a
+              >
+              <a href="#contact" class="btn-outline"
+                ><i class="fas fa-comment"></i> Say hello</a
+              >
+            </div>
+            <div class="coding-journey">
+              <i class="fas fa-brain" style="color: #2563eb"></i>
+              <span
+                >⚡ currently exploring: JavaScript, React, Python & DSA</span
+              >
+            </div>
+          </div>
+          <div class="hero-image">
+            <i class="fas fa-user-astronaut avatar-icon"></i>
+            <div style="margin-top: 1rem; font-weight: 500">
+              "Code. Learn. Repeat."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">About me</h2>
+          <div class="about-card">
+            <p class="about-text">
+              👋 Hey! I'm <strong>Kishan Kumar E G D</strong> — a passionate
+              learner on an exciting journey into the world of programming. I
+              believe that coding is not just a skill but a superpower to bring
+              ideas to life. Every day I'm challenging myself with new concepts,
+              from algorithms to elegant UI components.
+            </p>
+            <p class="about-text">
+              💡 My learning mantra:
+              <em>"Consistency over intensity, curiosity over perfection."</em>
+              I enjoy breaking down complex problems and collaborating with
+              fellow devs. Right now, I'm sharpening my full-stack fundamentals
+              and building projects that make me a better engineer.
+            </p>
+            <div class="skills-grid">
+              <div class="skill-tag"><i class="fab fa-html5"></i> HTML5</div>
+              <div class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</div>
+              <div class="skill-tag">
+                <i class="fab fa-js"></i> JavaScript (learning)
+              </div>
+              <div class="skill-tag"><i class="fab fa-python"></i> Python</div>
+              <div class="skill-tag">
+                <i class="fab fa-react"></i> React (soon)
+              </div>
+              <div class="skill-tag">
+                <i class="fas fa-database"></i> SQL basics
+              </div>
+              <div class="skill-tag">
+                <i class="fab fa-git-alt"></i> Git & GitHub
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 1.5rem;
+                font-size: 0.9rem;
+                background: #eef2ff;
+                padding: 0.8rem;
+                border-radius: 20px;
+              "
+            >
+              <i class="fas fa-graduation-cap"></i> 📘 Currently learning: Data
+              Structures & Algorithms + full-stack development (MERN path)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects / Learning showcase -->
+      <section id="projects" style="background: #fefefe">
+        <div class="container">
+          <h2 class="section-title">🚀 Learning journey & creative projects</h2>
+          <p style="margin-bottom: 2rem; color: #475569">
+            Even as a learner, I build things! Here are some of the projects and
+            experiments I've worked on while mastering the craft.
+          </p>
+          <div class="projects-grid">
+            <div class="project-card">
+              <div class="project-icon"><i class="fas fa-globe"></i></div>
+              <h3>Portfolio 2.0</h3>
+              <p>
+                Responsive personal portfolio (the one you're viewing!) — built
+                with semantic HTML5, modern CSS Flex/Grid, and interactive
+                elements.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span><span>CSS3</span><span>flexbox</span>
+              </div>
+              <a href="#" style="color: #2563eb; font-weight: 500"
+                ><i class="fas fa-external-link-alt"></i> live demo (coming
+                soon)</a
+              >
+            </div>
+            <div class="project-card">
+              <div class="project-icon"><i class="fas fa-calculator"></i></div>
+              <h3>JS Playground</h3>
+              <p>
+                Interactive calculator & to-do list app. My first step into
+                JavaScript DOM manipulation and event handling.
+              </p>
+              <div class="project-tags">
+                <span>JavaScript</span><span>CSS</span><span>LocalStorage</span>
+              </div>
+              <a href="#" style="color: #2563eb; font-weight: 500"
+                ><i class="fab fa-github"></i> view on GitHub</a
+              >
+            </div>
+            <div class="project-card">
+              <div class="project-icon"><i class="fas fa-robot"></i></div>
+              <h3>Python CLI toolkit</h3>
+              <p>
+                Small automation scripts: a password generator, file organizer,
+                and a simple number-guessing game — learning Python logic.
+              </p>
+              <div class="project-tags">
+                <span>Python3</span><span>CLI</span><span>logic</span>
+              </div>
+              <a href="#" style="color: #2563eb; font-weight: 500"
+                ><i class="fab fa-github"></i> explore repo</a
+              >
+            </div>
+            <div class="project-card">
+              <div class="project-icon"><i class="fas fa-paintbrush"></i></div>
+              <h3>CSS Art Gallery</h3>
+              <p>
+                Pure CSS illustrations — animations, gradients, and creative
+                shapes that showcase my design flair and frontend passion.
+              </p>
+              <div class="project-tags">
+                <span>CSS Art</span><span>keyframes</span><span>creative</span>
+              </div>
+              <a href="#" style="color: #2563eb; font-weight: 500"
+                ><i class="fas fa-eye"></i> view snippets</a
+              >
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 2rem;
+              background: #f1f4ff;
+              border-radius: 24px;
+              padding: 1.2rem;
+              text-align: center;
+            "
+          >
+            <i class="fas fa-rocket"></i> ✨
+            <strong>“Every expert was once a beginner”</strong> — I’m
+            documenting my journey, one commit at a time.
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & social section -->
+      <section id="contact">
+        <div class="container contact-flex">
+          <div class="contact-info">
+            <h2 class="section-title" style="margin-bottom: 1rem">
+              Let's connect
+            </h2>
+            <p style="margin-bottom: 1.2rem; max-width: 400px">
+              Whether you want to share resources, collaborate on a project, or
+              just geek out about tech — I'm all ears!
+            </p>
+            <div class="social-links">
+              <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+              <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+              <a href="#" target="_blank"><i class="fab fa-dev"></i></a>
+              <a href="#" target="_blank"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="coding-journey" style="margin-top: 2rem">
+              <i class="fas fa-clock"></i> Currently open to: study groups,
+              hackathons & feedback on my code.
+            </div>
+          </div>
+          <div class="contact-card">
+            <p>
+              <i class="fas fa-map-marker-alt" style="color: #2563eb"></i>
+              Bangalore, India
+            </p>
+            <p>
+              <i class="fas fa-envelope" style="color: #2563eb"></i>
+              kishan.kumar@learn.dev
+            </p>
+            <p>
+              <i class="fab fa-discord" style="color: #2563eb"></i>
+              kishancodes#1234
+            </p>
+            <hr style="margin: 1rem 0; border-color: #eef2ff" />
+            <p style="font-size: 0.9rem">
+              <i class="fas fa-code-branch"></i> Fun fact: I solved 100+ coding
+              problems across platforms and still counting!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        © 2025 Kishan Kumar E G D — crafting code & learning in public.
+        <i class="fas fa-heart" style="color: #2563eb"></i>
+      </p>
+      <p style="font-size: 0.8rem; margin-top: 8px">
+        "blah blah blahhhhhh... but every line of code is a step forward!"
+      </p>
+    </footer>
+
+    <!-- tiny smooth scroll + active nav highlight -->
+    <script>
+      (function () {
+        const links = document.querySelectorAll(".nav-links a");
+        const sections = document.querySelectorAll("section[id]");
+
+        function updateActiveLink() {
+          let current = "";
+          const scrollPos = window.scrollY + 100;
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+              current = section.getAttribute("id");
+            }
+          });
+          links.forEach((link) => {
+            link.style.color = "#334155";
+            if (link.getAttribute("href") === `#${current}`) {
+              link.style.color = "#2563eb";
+            }
+          });
+        }
+        window.addEventListener("scroll", updateActiveLink);
+        updateActiveLink();
+
+        // smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+            if (targetId === "#" || targetId === "") return;
+            const targetElem = document.querySelector(targetId);
+            if (targetElem) {
+              e.preventDefault();
+              targetElem.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
